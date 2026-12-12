@@ -3,14 +3,15 @@ title: iVS3D
 subtitle: "Preprocessing for Structure-From-Motion"
 summary: iVS3D is a tool for preprocessing images for Structure-From-Motion (SfM) pipelines, including image selection, filtering, and metadata extraction.
 date: 2025-12-22
-cardimage: ivs3d_card.png
+cardimage: images/card.jpg
+cardvideo: images/card.mp4 # 8 s loop cut from iVS3D.mp4 (47.2 s - 55.5 s)
 featureimage: ivs3d_card.png
 caption: Main application window of iVS3D showing an image sequence with selected frames and GPS locations.
 level: university
-authors:
-  - Dominik: author.png
 links:
-  - github: https://github.com/iVS3D/iVS3D
+  - github:
+      url: https://github.com/iVS3D/iVS3D
+      label: Source code
 ---
 
 ## Intelligent Video Sampler 3D

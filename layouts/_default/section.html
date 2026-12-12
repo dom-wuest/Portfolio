@@ -16,11 +16,9 @@
   {{ $unleveled := where $pages "Params.level" nil }}
   {{ if gt (len $unleveled) 0 }}
     <div class="mx-auto max-w-screen-xl">
-      <div class="mt-8 grid grid-flow-row grid-cols-1 justify-items-center gap-8 px-4">
+      <div class="pc-list mt-8 px-4">
         {{ range $unleveled }}
-          {{ if not .Params.level }} 
-            {{ partial "card.html" . }}
-          {{ end }}
+          {{ partial "card.html" . }}
         {{ end }}
       </div>
     </div>
@@ -38,7 +36,7 @@
       </div>
       {{ end }}
       <div class="mx-auto max-w-screen-xl">
-        <div class="mt-8 grid grid-flow-row grid-cols-1 justify-items-center gap-8 px-4">
+        <div class="pc-list mt-8 px-4">
           {{ range where $pages "Params.level" $level }}
             {{ partial "card.html" . }}
           {{ end }}

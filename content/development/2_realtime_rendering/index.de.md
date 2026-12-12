@@ -7,8 +7,6 @@ cardimage: realtime_rendering_card.png
 featureimage: realtime_rendering_card.png
 caption: Village-Szene gerendert mit ReSTIR.
 level: university
-authors:
-  - Dominik: author.png
 ---
 
 ## Aufgabe 1: Level of Detail (LOD)

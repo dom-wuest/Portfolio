@@ -7,8 +7,6 @@ cardimage: ambilight_card.jpg
 featureimage: ambilight_card.jpg
 caption: Beispiel für eine Ambilight-Installation mit LED-Streifen.
 level: school
-authors:
-  - Dominik: author.png
 ---
 
 ## Ambilight

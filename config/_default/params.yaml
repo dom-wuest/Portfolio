@@ -5,6 +5,8 @@
 author:
   name: Dominik Wüst
   jobTitle: ML & Rendering Engineer
+  # how papers cite me: bold in a post card's author list
+  citeName: D. Wüst
   image: author.png
   greeting: "»It always seems impossible until it's done.« (Nelson Mandela)"
   icon: ":wave:"

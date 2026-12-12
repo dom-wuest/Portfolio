@@ -4,8 +4,6 @@ subtitle: "Custom cable sleeves and hardline water cooling"
 summary: Over the past 6 years I customized my PC to my likings. This includes creating custom sleeved cables with precise routing, a hardline watercooling loop for the CPU and lots of RGB lighting controlled by an ESP32 microcontroller.
 date: 2022-01-10
 cardimage: modding_card.jpeg
-authors:
-  - Dominik: author.png
 ---
 ## My hardware
 - Nvidia GeForce RTX 3070

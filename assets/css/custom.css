@@ -329,6 +329,200 @@
   }
 }
 
+/* ==========================================================================
+   Post cards (layouts/partials/card.html, listed by layouts/_default/section.html)
+
+   16:9 media column beside the text from 640 px of list width (a container
+   query, so the card also adapts in narrower columns), stacked below that.
+   Text is never clamped: a long summary makes the card taller. The card is
+   not a link; its buttons are.
+   ========================================================================== */
+
+.pc-list {
+  container-type: inline-size;
+  display: grid;
+  gap: 1.5rem;
+  max-width: 1024px; /* max-w-screen-lg, as the old cards */
+  margin-left: auto;
+  margin-right: auto;
+
+  --pc-bg: #e5e5e5;
+  --pc-shadow: 0 1px 3px rgba(0, 0, 0, 0.12);
+  --pc-media-bg: #cbd5e1;
+  --pc-title: #334155;
+  --pc-text: #64748b;
+  --pc-authors: #475569;
+  --pc-accent: #2f6ba8;
+  --pc-accent-hover: #245a8f;
+  --pc-on-accent: #ffffff;
+  --pc-chip-bg: rgba(47, 107, 168, 0.08);
+  --pc-chip-hover: rgba(47, 107, 168, 0.2);
+  --pc-chip-border: rgba(47, 107, 168, 0.35);
+  --pc-soon: #94a3b8;
+}
+
+@media (prefers-color-scheme: dark) {
+  .pc-list {
+    --pc-bg: #333333;
+    --pc-shadow: 0 1px 3px rgba(0, 0, 0, 0.4);
+    --pc-media-bg: #3f3f46;
+    --pc-title: #e2e8f0;
+    --pc-text: #94a3b8;
+    --pc-authors: #cbd5e1;
+    --pc-accent: #8ab4f8;
+    --pc-accent-hover: #a8c7fa;
+    --pc-on-accent: #0d1117;
+    --pc-chip-bg: rgba(138, 180, 248, 0.1);
+    --pc-chip-hover: rgba(138, 180, 248, 0.22);
+    --pc-chip-border: rgba(138, 180, 248, 0.35);
+    --pc-soon: #64748b;
+  }
+}
+
+.pc {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border-radius: 0.75rem;
+  background: var(--pc-bg);
+  box-shadow: var(--pc-shadow);
+}
+
+.pc__media {
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  background: var(--pc-media-bg);
+}
+
+.pc__media img,
+.pc__media video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.pc__body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 0.55rem;
+  min-width: 0;
+  padding: 1.1rem 1.25rem 1.25rem;
+}
+
+.pc__meta {
+  margin: 0;
+  font-size: 0.8rem;
+  line-height: 1.3;
+  color: var(--pc-text);
+}
+
+.pc__title {
+  margin: 0;
+  font-size: 1.15rem;
+  font-weight: 600;
+  line-height: 1.35;
+  color: var(--pc-title);
+}
+
+.pc__authors {
+  margin: 0;
+  font-size: 0.85rem;
+  line-height: 1.4;
+  color: var(--pc-authors);
+}
+
+.pc__authors b {
+  color: var(--pc-accent);
+}
+
+.pc__summary {
+  margin: 0;
+  line-height: 1.55;
+  color: var(--pc-text);
+}
+
+.pc__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-top: auto;
+  padding-top: 0.4rem;
+}
+
+.pc__chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.24rem 0.65rem;
+  border: 1px solid var(--pc-chip-border);
+  border-radius: 9999px;
+  background: var(--pc-chip-bg);
+  color: var(--pc-accent);
+  font-size: 0.78rem;
+  line-height: 1.2;
+  white-space: nowrap;
+  text-decoration: none;
+  transition: background-color 0.15s ease;
+}
+
+a.pc__chip:hover {
+  background: var(--pc-chip-hover);
+}
+
+.pc__chip--main {
+  border-color: var(--pc-accent);
+  background: var(--pc-accent);
+  color: var(--pc-on-accent);
+  font-weight: 600;
+}
+
+a.pc__chip--main:hover {
+  border-color: var(--pc-accent-hover);
+  background: var(--pc-accent-hover);
+}
+
+.pc__chip--soon {
+  border-style: dashed;
+  border-color: var(--pc-soon);
+  background: transparent;
+  color: var(--pc-text);
+}
+
+.pc__icon {
+  display: inline-flex;
+  flex: none;
+  width: 0.95em;
+  height: 0.95em;
+}
+
+.pc__icon svg {
+  width: 100%;
+  height: 100%;
+  fill: currentColor;
+}
+
+@container (min-width: 640px) {
+  .pc {
+    flex-direction: row;
+  }
+
+  .pc__media-col {
+    flex: none;
+    width: 40%;
+    padding: 1rem 0 1rem 1rem;
+  }
+
+  .pc__media {
+    border-radius: 0.5rem;
+  }
+
+  .pc__title {
+    font-size: 1.35rem;
+  }
+}
+
 /* --- print ---------------------------------------------------------------- */
 
 @media print {

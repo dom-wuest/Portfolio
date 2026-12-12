@@ -4,8 +4,6 @@ subtitle: "Handgefertigte Kabel und Hardline-Wasserkühlung"
 summary: In den letzten 6 Jahren habe ich meinen PC nach meinen Vorstellungen angepasst. Dazu gehören handgefertigte, individuell ummantelte Kabel, welche präzise verlegt wurden, sowie eine Hardline-Wasserkühlung für die CPU. Außerdem wird die RGB-Beleuchtung von einem ESP32-Mikrocontroller gesteuert.
 date: 2022-01-10
 cardimage: modding_card.jpeg
-authors:
-  - Dominik: author.png
 ---
 ## Mein PC
 - Nvidia GeForce RTX 3070

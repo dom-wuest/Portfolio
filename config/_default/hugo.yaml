@@ -26,7 +26,9 @@ languages:
       cv: Lebenslauf
       cvdownload: Als PDF herunterladen
       description: "ML & Rendering Engineer mit Fokus auf Echtzeit-Computergrafik, GPU-Programmierung und Machine Learning. Projekte, Forschung und Lebenslauf."
+      projectpage: Projektseite
       publishedwith: Erstellt mit
+      readpost: Beitrag lesen
       youmightlike: Inspiriert durch
     weight: 1
   en:
@@ -39,6 +41,8 @@ languages:
       bio: Biography
       cv: Curriculum Vitae
       cvdownload: Download as PDF
+      projectpage: Project page
       publishedwith: Published with
+      readpost: Read post
       youmightlike: Inspired by
     weight: 2

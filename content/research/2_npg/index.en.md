@@ -1,13 +1,11 @@
 ---
 title: Real Time Neural Path Guiding
-subtitle: "Bachelor thesis"
+subtitle: "Bachelor's thesis at KIT"
 summary: A novel neural network based path guiding technique for realtime path tracing. A small neural network is trainied in online fashion to approximate incident radiance in world space. This information is used for guiding scatter rays in future frames.
 date: 2023-03-30
 cardimage: bachelorthesis_card.png
 featureimage: bachelorthesis_card_original.png
 caption: Comparison of my Neural Path Guiding implementation with classical path tracing (left) and the SOTA RTXDI from Nvidia (right).
-authors:
-  - Dominik: author.png
 links:
   - github: 
       url: https://github.com/dom-wuest/NeuralPathGuiding

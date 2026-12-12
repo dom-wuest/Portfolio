@@ -1,13 +1,11 @@
 ---
 title: Real Time Neural Path Guiding
-subtitle: "Bachelorarbeit"
+subtitle: "Bachelorarbeit am KIT"
 summary: Eine neuartige, auf einem Neuronalen Netz basierende Path-Guiding Technik für echtzeit Path-Tracing. Ein kleines Neuronales Netz wird online trainiert um die eingehende Beleuchtung an Oberflächen in der Szene zu approximieren. Diese Informationen werden zum Path-Guiding der Strahlen in zukünftigen Bildern verwendet.
 date: 2023-03-30
 cardimage: bachelorthesis_card.png
 featureimage: bachelorthesis_card_original.png
 caption: Vergleich meiner Neural Path Guiding Implementierung mit klassischem Path-Tracing (links) und dem SOTA RTXDI von Nvidia (rechts).
-authors:
-  - Dominik: author.png
 links:
   - github: 
       url: https://github.com/dom-wuest/NeuralPathGuiding

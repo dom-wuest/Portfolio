@@ -7,8 +7,6 @@ cardimage: fluid_card.png
 featureimage: fluid.png
 caption: Wind tunnel scene simulating turbulent flow around a circular obstacle.
 level: university
-authors:
-  - Dominik: author.png
 links:
   - github: 
       url: https://github.com/dom-wuest/FluidSim2D

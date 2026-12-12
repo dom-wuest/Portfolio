@@ -1,5 +1,9 @@
 {{ define "main" }}
-{{ $featureimage := resources.GetMatch .Params.featureimage }}
+{{/* page-bundle image first (e.g. images/card.jpg), then global assets */}}
+{{ $featureimage := false }}
+{{ with .Params.featureimage }}
+  {{ $featureimage = or ($.Resources.GetMatch .) (resources.GetMatch .) }}
+{{ end }}
 {{ $featuredcaption := .Params.caption }}
 {{ $date := .Date | time.Format ":date_medium" }}
 {{ $DPT := printf "%s - %d minute read" $date .ReadingTime }}

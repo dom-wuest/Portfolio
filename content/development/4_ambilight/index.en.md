@@ -7,8 +7,6 @@ cardimage: ambilight_card.jpg
 featureimage: ambilight_card.jpg
 caption: Example of an Ambilight installation with LED strips.
 level: school
-authors:
-  - Dominik: author.png
 ---
 
 ## Ambilight

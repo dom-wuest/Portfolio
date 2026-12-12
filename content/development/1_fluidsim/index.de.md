@@ -7,8 +7,6 @@ cardimage: fluid_card.png
 featureimage: fluid.png
 caption: Windkanal-Szene, die turbulente Strömung um ein rundes Hindernis simuliert.
 level: university
-authors:
-  - Dominik: author.png
 links:
   - github: 
       url: https://github.com/dom-wuest/FluidSim2D

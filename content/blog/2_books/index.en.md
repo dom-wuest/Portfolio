@@ -3,8 +3,6 @@ title: Book Recommendations
 subtitle: "Books I enjoyed reading"
 summary: A collection of books that I found interesting and enjoyable to read. These books cover a variety of topics, from technology and science to personal development and fantasy.
 date: 2025-08-02
-authors:
-  - Dominik: author.png
 ---
 {{< figMinipage src="images/atomic_habits.jpg" alt="Cover of Atomic Habits by James Clear. Source: https://www.amazon.de/Atomic-Habits-Proven-Build-Break/dp/1847941834" >}}
 ## Atomic Habits

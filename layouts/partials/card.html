@@ -1,39 +1,102 @@
+{{- /*
+  Post card for the section lists (styles: .pc in assets/css/custom.css).
+
+  The card itself is not a link. Its main button is
+    - "Project page ↗"  when the page sets externalURL (e.g. a project with its own site;
+                         such a page sets `build: {render: never, list: always}`), or
+    - "Read post →"     when the post has a body. An empty post gets no button yet.
+  Further buttons come from the same `links` list the post page shows; a `soon: <label>`
+  entry renders as a dashed placeholder.
+
+  Front matter used: title, subtitle, summary, date (year shown), cardimage, cardvideo,
+  externalURL, authors (a list of names; shown when there is more than one, the
+  site's author.citeName in bold), links.
+  cardimage / cardvideo may be page-bundle resources or, for cardimage, global assets.
+*/ -}}
 {{- $page := . -}}
-{{ $cardimage := resources.GetMatch $page.Params.cardimage }}
-<a href="{{ $page.RelPermalink }}">
-  <div class="flex flex-col lg:flex-row lg:max-h-80 h-full w-full max-w-screen-lg flex-row rounded-xl bg-neutral-300 bg-clip-border text-slate-400 shadow-md dark:bg-neutral-700">
-    {{ with $cardimage }}
-      {{ $cardimage = $cardimage.Filter (images.Process "fit 600x400 Lanczos q80 webp" ) }}
-      <div class="m-0 lg:w-2/5 max-h-80 shrink-0 overflow-hidden rounded-xl rounded-r-none bg-clip-border dark:bg-neutral-700">
-        <img src="{{ $cardimage.RelPermalink }}" alt="image" class="h-full w-full object-cover" />
-      </div>
-    {{ end }}
-    <div class="flex flex-col justify-between p-6">
-      <div>
-        <h4 class="mb-2 line-clamp-2 text-base font-semibold text-slate-700 antialiased md:text-2xl dark:text-slate-200">
-          {{ $page.Title }}
-        </h4>
-        <p class="mb-4 line-clamp-6 text-base text-slate-500 dark:text-slate-400">
-          <b>{{ $page.Params.subtitle | emojify }}</b><br>
-          {{ $page.Summary | emojify }}
-        </p>
-      </div>
-      <div class="flex flex-row justify-between">
-        <div class="flex items-center -space-x-3">
-          {{ range $authors := $page.Params.authors }}
-            {{ range $name, $image := $authors }}
-              {{ $imgPath := resources.GetMatch $image }}
-              {{ with $imgPath }}
-                {{ $imgPath = $imgPath.Filter (images.Process "resize 40x40 webp" ) }}
-                <img class="h-9 w-9 rounded-full border-2 border-slate-50 object-cover object-center" alt="{{ $name }}" src="{{ $imgPath.RelPermalink }}" />
-              {{ end }}
-            {{ end }}
-          {{ end }}
-        </div>
-        <div class="p-3 text-xs text-slate-500 dark:text-slate-400">
-          {{ $page.Date | time.Format ":date_medium" }}
-        </div>
+
+{{- $img := false -}}
+{{- with $page.Params.cardimage -}}
+  {{- $img = or ($page.Resources.GetMatch .) (resources.GetMatch .) -}}
+{{- end -}}
+{{- $video := "" -}}
+{{- with $page.Params.cardvideo -}}
+  {{- if hasPrefix . "http" -}}
+    {{- $video = . -}}
+  {{- else -}}
+    {{- with $page.Resources.GetMatch . }}{{ $video = .RelPermalink }}{{ end -}}
+  {{- end -}}
+{{- end -}}
+
+{{- $main := false -}}
+{{- with $page.Params.externalURL -}}
+  {{- $main = dict "href" . "label" (site.Params.projectpage | default "Project page") "icon" "page" "external" true -}}
+{{- else -}}
+  {{- if trim $page.RawContent " \t\r\n" -}}
+    {{- $main = dict "href" $page.RelPermalink "label" (site.Params.readpost | default "Read post") "icon" "post" "external" false -}}
+  {{- end -}}
+{{- end -}}
+
+<article class="pc">
+  {{ if or $img $video }}
+    <div class="pc__media-col">
+      <div class="pc__media">
+        {{ $poster := "" }}
+        {{ with $img }}{{ $poster = (.Fill "960x540 Center q85 webp").RelPermalink }}{{ end }}
+        {{ if $video }}
+          {{/* muted + playsinline so it may autoplay; js/custom.js pauses it for reduced motion */}}
+          <video src="{{ $video }}" {{ with $poster }}poster="{{ . }}"{{ end }} autoplay muted loop playsinline preload="metadata" aria-hidden="true"></video>
+        {{ else }}
+          <img src="{{ $poster }}" alt="" width="960" height="540" loading="lazy" />
+        {{ end }}
       </div>
     </div>
+  {{ end }}
+
+  <div class="pc__body">
+    <p class="pc__meta">
+      {{ with $page.Params.subtitle }}{{ . | emojify }} · {{ end }}{{ $page.Date.Year }}
+    </p>
+    <h3 class="pc__title">{{ $page.Title | emojify }}</h3>
+
+    {{ with $page.Params.authors }}
+      {{ if gt (len .) 1 }}
+        <p class="pc__authors">
+          {{- range $i, $a := . -}}
+            {{- if $i }}, {{ end -}}
+            {{- if eq $a site.Params.author.citeName }}<b>{{ $a }}</b>{{ else }}{{ $a }}{{ end -}}
+          {{- end -}}
+        </p>
+      {{ end }}
+    {{ end }}
+
+    <p class="pc__summary">{{ $page.Summary | emojify }}</p>
+
+    {{ if or $main $page.Params.links }}
+      <div class="pc__links">
+        {{ with $main }}
+          <a class="pc__chip pc__chip--main" href="{{ .href }}" {{ if .external }}target="_blank" rel="noopener"{{ end }}>
+            <span class="pc__icon">{{ partial "card-icon.html" .icon }}</span>{{ .label }}
+          </a>
+        {{ end }}
+        {{ range $page.Params.links }}
+          {{ range $type, $meta := . }}
+            {{ if eq $type "soon" }}
+              <span class="pc__chip pc__chip--soon"><span class="pc__icon">{{ partial "card-icon.html" "soon" }}</span>{{ $meta }}</span>
+            {{ else }}
+              {{ $href := $meta }}
+              {{ $label := $type }}
+              {{ if reflect.IsMap $meta }}
+                {{ $href = $meta.url }}
+                {{ $label = $meta.label | default $type }}
+              {{ end }}
+              <a class="pc__chip" href="{{ $href }}" target="_blank" rel="noopener">
+                <span class="pc__icon">{{ partial "card-icon.html" $type }}</span>{{ $label }}
+              </a>
+            {{ end }}
+          {{ end }}
+        {{ end }}
+      </div>
+    {{ end }}
   </div>
-</a>
+</article>

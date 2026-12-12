@@ -3,11 +3,10 @@ title: Learning Surrogate Models for Fluid Dynamics
 subtitle: "Seminararbeit am KIT"
 summary: "Können physikalische Grundlagen von teuren Strömungssimulationen durch Neuronale Netze approximiert werden? Um diese Frage zu beantworten wird ein Literaturreview durchgeführt und verschiedene aktuelle Forschungsansätze verglichen. Grundlegende verwendete Architekturen wie CNNs, GNNs und LSTMs werden hergeleitet und deren Vor- und Nachteile anhand der Literatur diskutiert. Die Ergebnisse zeigen, dass Neuronale Netze in der Lage sind, Strömungssimulationen zu approximieren und dies in vielen Fällen schneller als traditionelle numerische Verfahren."
 date: 2021-03-15
-cardimage: learning_cfd_card.png
+cardimage: images/card.jpg
+cardvideo: images/card.mp4 # canyon.gif as a loop on a dark background, starting mid-flow
 featureimage: learning_cfd.png
 caption: "3D Strömungssimulation mit einem CNN ([Link zur Bildquelle](https://github.com/google/FluidNet))"
-authors:
-  - Dominik: author.png
 links:
   - pdf: 
       url: /files/Proseminar_Learning_Surrogate_Models_For_Fluid_Simulation.pdf
