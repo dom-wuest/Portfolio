@@ -4,22 +4,32 @@
   Usage examples:
   - Positional: {{< vidSingle "https://.../video.mp4" >}}
   - Named: {{< vidSingle src="https://.../video.mp4" poster="/images/poster.png" width="100%" >}}
+  - Looping clip: {{< vidSingle src="images/clip.mp4" poster="images/clip.jpg" autoplay="true" label="Scene" >}}
 
   Parameters:
-  - src:    video URL (positional 0 or named)
-  - poster: optional poster image URL
-  - width:  optional width (default: 100%)
-  - type:   optional MIME type (default: video/mp4)
+  - src:      video URL or page-bundle resource path (positional 0 or named)
+  - poster:   optional poster image URL or page-bundle resource path
+  - width:    optional width (default: 100%)
+  - type:     optional MIME type (default: video/mp4)
+  - autoplay: optional "true": muted loop, started by assets/js/custom.js while in view
+              (stays on the poster with "reduce motion"); controls are kept
+  - label:    optional accessible name (aria-label)
 */ -}}
 {{- $src := .Get "src" | default (.Get 0) -}}
 {{- if not $src }}
   {{ errorf "vidSingle shortcode: missing src parameter" }}
 {{- end -}}
+{{- with .Page.Resources.GetMatch $src }}{{ $src = .RelPermalink }}{{ end -}}
 {{- $poster := .Get "poster" -}}
+{{- with $poster }}{{ with $.Page.Resources.GetMatch . }}{{ $poster = .RelPermalink }}{{ end }}{{ end -}}
 {{- $width := .Get "width" | default "100%" -}}
 {{- $vtype := .Get "type" | default "video/mp4" -}}
+{{- $autoplay := eq (printf "%v" (.Get "autoplay")) "true" -}}
 <p>
-  <video width="{{ $width }}" controls{{ if $poster }} poster="{{ $poster }}"{{ end }}>
+  <video width="{{ $width }}" controls
+    {{- if $autoplay }} muted loop playsinline preload="metadata" data-autoplay{{ end }}
+    {{- with $poster }} poster="{{ . }}"{{ end }}
+    {{- with .Get "label" }} aria-label="{{ . }}"{{ end }}>
     <source src="{{ $src }}" type="{{ $vtype }}">
     Your browser does not support the video tag.
   </video>

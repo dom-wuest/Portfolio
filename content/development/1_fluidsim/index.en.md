@@ -3,7 +3,8 @@ title: 2D Fluid Simulation on the GPU
 subtitle: Practical course at KIT
 summary: A 2D grid-based fluid simulation built with Vulkan compute shaders to utilize GPU hardware. A thorough performance analysis was conducted to optimize shader dispatches and memory throughput. Ghost zoning and kernel decomposition were implemented in the pressure projection shader.
 date: 2023-08-02
-cardimage: fluid_card.png
+cardimage: images/card.jpg
+cardvideo: images/card.mp4
 featureimage: fluid.png
 caption: Wind tunnel scene simulating turbulent flow around a circular obstacle.
 level: university
@@ -41,7 +42,7 @@ reduce required memory bandwidth | ✔️ | optimized pressure projection step a
 support multiple frames in flight | ✔️ | don't wait for simulation step to finish, start next step asap
 decouple simulation resolution | ✔️ | support different resolutions for simulation grid and output buffer
 
-![Pressurbox scene](./images/pressurebox.png)
+{{< vidSingle src="images/pressurebox.mp4" poster="images/pressurebox.jpg" autoplay="true" label="Pressure box scene" >}}
 
 ## Technical report
 An important goal of this project is to learn the skills necessary to write high-performance GPU code. To achieve this the simulation is implemented using the Vulkan. The naive implementation was analyzed thoroughly using [Nvidia Nsigh Graphics](https://developer.nvidia.com/nsight-graphics). Slow shaders and bottlenecks within the shaders were identified and the main performance limiters were optimized to improve overall performance:

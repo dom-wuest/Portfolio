@@ -3,7 +3,8 @@ title: 2D Strömungssimulation auf der GPU
 subtitle: Praktikum am KIT
 summary: Eine gitterbasierte 2D-Strömungssimulation, die mit Vulkan Compute-Shadern erstellt wurde, um GPU-Hardware zu nutzen. Eine ausführliche Leistungsanalyse wurde durchgeführt, um Shader-Dispatches und den Speicher-Durchsatz zu optimieren. Ghost-Zoning und Kernel-Dekomposition wurden im Shader für die Druckprojektion implementiert.
 date: 2023-08-02
-cardimage: fluid_card.png
+cardimage: images/card.jpg
+cardvideo: images/card.mp4
 featureimage: fluid.png
 caption: Windkanal-Szene, die turbulente Strömung um ein rundes Hindernis simuliert.
 level: university
@@ -44,7 +45,7 @@ reduce required memory bandwidth | ✔️ | optimized pressure projection step a
 support multiple frames in flight | ✔️ | don't wait for simulation step to finish, start next step asap
 decouple simulation resolution | ✔️ | support different resolutions for simulation grid and output buffer
 
-![Pressurbox scene](./images/pressurebox.png)
+{{< vidSingle src="images/pressurebox.mp4" poster="images/pressurebox.jpg" autoplay="true" label="Pressure-Box-Szene" >}}
 
 ## Technical report
 An important goal of this project is to learn the skills necessary to write high-performance GPU code. To achieve this the simulation is implemented using the Vulkan. The naive implementation was analyzed thoroughly using [Nvidia Nsigh Graphics](https://developer.nvidia.com/nsight-graphics). Slow shaders and bottlenecks within the shaders were identified and the main performance limiters were optimized to improve overall performance:
