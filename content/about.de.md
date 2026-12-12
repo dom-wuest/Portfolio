@@ -3,7 +3,7 @@
 type: misc
 
 # change these
-jobTitle: Graphics & AI Researcher
+jobTitle: ML & Rendering Engineer
 name: Dominik Wüst
 bio: true
 cv: true

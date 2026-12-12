@@ -4,6 +4,7 @@
 
 author:
   name: Dominik Wüst
+  jobTitle: ML & Rendering Engineer
   image: author.png
   greeting: "»It always seems impossible until it's done.« (Nelson Mandela)"
   icon: ":wave:"
@@ -65,6 +66,8 @@ links:
 ###############################
 
 title: Dominik Wüst
-description: "Learn more about my projects and research."
+# German override: languages.de.params.description in hugo.yaml
+description: "ML & Rendering Engineer working on real-time computer graphics, GPU programming and machine learning. Projects, research and CV."
+# link preview image, built by assets/og/build.py into static/
 images:
-  - logo.png
+  - og-image.png

@@ -6,6 +6,12 @@
 
 {{/* Site title */}}
 {{ $title := .Site.Title | default "Qubt Theme" }}
+{{/* the home page title carries the role: it is what search results show */}}
+{{ if .IsHome }}
+  {{ with .Site.Params.Author.jobTitle }}
+    {{ $title = printf "%s – %s" $title . }}
+  {{ end }}
+{{ end }}
 <title>{{ $title }}</title>
 <meta name="title" content="{{ $title }}" />
 
@@ -47,6 +53,32 @@
   {{ $icon := $icon.Resize "32x32" }}
   <link rel="apple-touch-icon" sizes="180x180" href="{{ $iconApple.RelPermalink }}" />
   <link rel="icon" type="image/png" sizes="32x32" href="{{ $icon.RelPermalink }}" />
+{{ end }}
+{{/* built by assets/logo/build.py; listed last so browsers that support it prefer it */}}
+{{ with resources.Get "favicon.svg" }}
+  <link rel="icon" type="image/svg+xml" href="{{ .RelPermalink }}" />
+{{ end }}
+
+{{/* Structured data: tells search engines who this site is about and their role */}}
+{{ if .IsHome }}
+  {{ $sameAs := slice }}
+  {{ range .Site.Params.Links }}
+    {{ range $type, $url := . }}
+      {{ if in (slice "github" "linkedin") $type }}{{ $sameAs = $sameAs | append $url }}{{ end }}
+    {{ end }}
+  {{ end }}
+  {{ $person := dict
+    "@context" "https://schema.org"
+    "@type" "Person"
+    "name" .Site.Params.Author.name
+    "jobTitle" .Site.Params.Author.jobTitle
+    "url" .Site.BaseURL
+    "sameAs" $sameAs
+  }}
+  {{ with resources.GetMatch .Site.Params.Author.image }}
+    {{ $person = merge $person (dict "image" (.Resize "400x400 webp").Permalink) }}
+  {{ end }}
+  <script type="application/ld+json">{{ $person | jsonify | safeJS }}</script>
 {{ end }}
 
 {{/* OpenGraph & Twitter Cards */}}

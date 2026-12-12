@@ -1,0 +1,15 @@
+[project]
+name = "portfolio-assets"
+version = "0.1.0"
+description = "Generators for the site's logo, favicons and link preview image"
+requires-python = ">=3.11"
+dependencies = [
+    "fonttools>=4.50", # glyph outlines for the link preview (via the banner generator)
+    "resvg-py>=0.2",   # SVG -> PNG for icon.png and og-image.png
+]
+
+# Not a Python package: only a dependency set for the scripts.
+#   uv run assets/logo/build.py
+#   uv run assets/og/build.py
+[tool.uv]
+package = false

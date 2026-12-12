@@ -22,10 +22,17 @@
         {{ $name | markdownify | emojify }}
       </h1>
 
-      {{ with .Site.Params.Author.greeting }}
-        <h2 class="mt-4 text-center text-xl text-slate-600 dark:text-slate-400">
+      {{ with .Site.Params.Author.jobTitle }}
+        <h2 class="mt-2 text-center text-2xl text-slate-500 dark:text-slate-400">
           {{ . | markdownify | emojify }}
         </h2>
+      {{ end }}
+
+      {{/* a <p>, not a heading: the role is the subtitle search engines should pick up */}}
+      {{ with .Site.Params.Author.greeting }}
+        <p class="mt-4 text-center text-xl text-slate-600 dark:text-slate-400">
+          {{ . | markdownify | emojify }}
+        </p>
       {{ end }}
       <div class="mt-4 flex flex-wrap items-center justify-center">
         {{ range $links := .Site.Params.Links }}

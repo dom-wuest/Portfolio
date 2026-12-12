@@ -3,6 +3,10 @@
 **/resources/_gen/
 
 
+# Python (uv) stuff - uv.lock is committed
+.venv/
+__pycache__/
+
 # Apple stuff
 .DS_Store
 
