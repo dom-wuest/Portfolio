@@ -110,7 +110,21 @@
     {{ with $cv.skills }}
       <section class="mt-12">
         <h2 class="cvf__h mb-4 text-lg font-semibold">{{ $cv.labels.skills }}</h2>
-        <div class="cvf__groups">
+        {{/* groups with any rated item go in a narrow side column, chip-only
+             groups become label | chips rows next to it (desktop only) */}}
+        {{ $side := slice }}
+        {{ $rows := slice }}
+        {{ range . }}
+          {{ if where .items "rating" "!=" nil }}
+            {{ $side = $side | append . }}
+          {{ else }}
+            {{ $rows = $rows | append . }}
+          {{ end }}
+        {{ end }}
+        <div class="cvf__skills{{ if and $side $rows }} cvf__skills--split{{ end }}">
+          {{ range $i, $col := slice $side $rows }}
+          {{ with $col }}
+          <div class="cvf__skills-col{{ if $i }} cvf__skill-rows{{ end }}">
           {{ range . }}
             <div>
               <h3 class="cvf__group-h text-xs font-semibold">{{ .group }}</h3>
@@ -138,6 +152,9 @@
                 </ul>
               {{ end }}
             </div>
+          {{ end }}
+          </div>
+          {{ end }}
           {{ end }}
         </div>
       </section>
