@@ -10,6 +10,23 @@ author:
   image: author.png
   greeting: "»It always seems impossible until it's done.« (Nelson Mandela)"
   icon: ":wave:"
+  # The home page intro text is per language: `intro` in hugo.yaml.
+
+############################
+## Home page
+############################
+
+home:
+  # Cards under "Selected work", in this order: each post's path below content/,
+  # without the language suffix. Three per row on wide screens.
+  featured:
+    - /research/4_renderopt
+    - /research/3_shader_lod
+    - /development/1_fluidsim
+  # Sections linked below the cards ("More projects in …")
+  more:
+    - /research
+    - /development
 
 ############################
 ## Links

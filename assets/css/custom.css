@@ -523,6 +523,166 @@ a.pc__chip--main:hover {
   }
 }
 
+/* ==========================================================================
+   Home page (layouts/_default/home.html)
+
+   Intro text beside the portrait, which moves above the name on phones.
+   "Selected work" reuses the post cards: one column, then three from 1024 px.
+   Each cell is its own container, so a card lays out by the width of its
+   column (stacked in a third, image beside text in a full-width tablet
+   column), and cells in a row stretch to the tallest card.
+   ========================================================================== */
+
+.home {
+  --home-title: #334155;
+  --home-text: #475569;
+  --home-accent: #2f6ba8;
+  --home-rule: #cbd5e1;
+
+  max-width: 72rem;
+  margin: 0 auto;
+  padding: 0 1rem 4rem;
+}
+
+@media (prefers-color-scheme: dark) {
+  .home {
+    --home-title: #e2e8f0;
+    --home-text: #cbd5e1;
+    --home-accent: #8ab4f8;
+    --home-rule: #525252;
+  }
+}
+
+.home__hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 3.5rem;
+  align-items: center;
+  padding: 3.5rem 0 3.75rem;
+}
+
+.home__intro {
+  min-width: 0;
+}
+
+.home__name {
+  margin: 0;
+  font-size: 3.25rem;
+  line-height: 1.05;
+  font-weight: 800;
+  color: var(--home-title);
+}
+
+.home__role {
+  margin: 0.6rem 0 0;
+  font-size: 1.375rem;
+  font-weight: 600;
+  color: var(--home-accent);
+}
+
+.home__lede {
+  margin: 0.9rem 0 0;
+  max-width: 34em;
+  font-size: 1.25rem;
+  line-height: 1.5;
+  color: var(--home-text);
+}
+
+.home__lede strong,
+.home__lede b {
+  font-weight: 600;
+  color: var(--home-title);
+}
+
+.home__links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  margin: 0.9rem 0 0 -0.25rem;
+}
+
+.home__portrait {
+  width: 13.75rem;
+  height: 13.75rem;
+  border-radius: 9999px;
+  object-fit: cover;
+}
+
+.home__h2 {
+  margin: 0 0 1.25rem;
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--home-title);
+}
+
+.home__grid {
+  max-width: none;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.home__cell {
+  container-type: inline-size;
+  display: flex;
+}
+
+.home__cell > .pc {
+  flex: 1;
+}
+
+.home__more {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 0.6rem;
+  margin: 2rem 0 0;
+  color: var(--home-text);
+}
+
+.home__more a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  padding: 0 1.1rem;
+  border: 1px solid var(--home-rule);
+  border-radius: 9999px;
+  color: var(--home-title);
+  transition: border-color 0.15s ease, color 0.15s ease;
+}
+
+.home__more a:hover {
+  border-color: var(--home-accent);
+  color: var(--home-accent);
+}
+
+@media (min-width: 1024px) {
+  .home__grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .home__hero {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.1rem;
+    padding: 1.5rem 0 2.25rem;
+  }
+
+  .home__portrait {
+    order: -1;
+    width: 6rem;
+    height: 6rem;
+  }
+
+  .home__name {
+    font-size: 2.125rem;
+  }
+
+  .home__lede {
+    font-size: 1.0625rem;
+  }
+}
+
 /* --- print ---------------------------------------------------------------- */
 
 @media print {

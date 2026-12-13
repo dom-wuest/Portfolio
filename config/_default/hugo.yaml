@@ -26,9 +26,13 @@ languages:
       cv: Lebenslauf
       cvdownload: Als PDF herunterladen
       description: "ML & Rendering Engineer mit Fokus auf Echtzeit-Computergrafik, GPU-Programmierung und Machine Learning. Projekte, Forschung und Lebenslauf."
+      # home page text under the role; Markdown, e.g. **bold**
+      intro: "Ich arbeite an Echtzeit-Computergrafik, GPU-Programmierung und Machine Learning in **Karlsruhe**. Ab Januar 2027 am **Esri R&D Center** in Stuttgart."
+      moreprojects: Weitere Projekte unter
       projectpage: Projektseite
       publishedwith: Erstellt mit
       readpost: Beitrag lesen
+      selectedwork: Ausgewählte Projekte
       youmightlike: Inspiriert durch
     weight: 1
   en:
@@ -41,8 +45,12 @@ languages:
       bio: Biography
       cv: Curriculum Vitae
       cvdownload: Download as PDF
+      # home page text under the role; Markdown, e.g. **bold**
+      intro: "Working on real-time graphics, GPU programming and machine learning in **Karlsruhe**. Joining the **Esri R&D Center** in Stuttgart in January 2027."
+      moreprojects: More projects in
       projectpage: Project page
       publishedwith: Published with
       readpost: Read post
+      selectedwork: Selected work
       youmightlike: Inspired by
     weight: 2
