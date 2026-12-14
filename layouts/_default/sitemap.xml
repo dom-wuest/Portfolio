@@ -1,12 +1,12 @@
 {{- /*
-  Hugo 0.122's built-in sitemap, with one change: a list page (home, sections)
+  Hugo's built-in sitemap (v0.172), with one change: a list page (home, sections)
   counts as changed when any page listed under it changed, since its cards show
   those pages. Without this, its lastmod would only follow its own _index.md.
 */ -}}
 {{ printf "<?xml version=\"1.0\" encoding=\"utf-8\" standalone=\"yes\"?>" | safeHTML }}
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
   xmlns:xhtml="http://www.w3.org/1999/xhtml">
-  {{ range .Data.Pages }}
+  {{ range where .Pages "Sitemap.Disable" "ne" true }}
     {{- if .Permalink -}}
     {{- $lastmod := .Lastmod -}}
     {{- if not .IsPage }}{{ range .RegularPagesRecursive }}{{ if .Lastmod.After $lastmod }}{{ $lastmod = .Lastmod }}{{ end }}{{ end }}{{ end -}}
@@ -14,17 +14,12 @@
     <loc>{{ .Permalink }}</loc>{{ if not $lastmod.IsZero }}
     <lastmod>{{ safeHTML ( $lastmod.Format "2006-01-02T15:04:05-07:00" ) }}</lastmod>{{ end }}{{ with .Sitemap.ChangeFreq }}
     <changefreq>{{ . }}</changefreq>{{ end }}{{ if ge .Sitemap.Priority 0.0 }}
-    <priority>{{ .Sitemap.Priority }}</priority>{{ end }}{{ if .IsTranslated }}{{ range .Translations }}
+    <priority>{{ .Sitemap.Priority }}</priority>{{ end }}{{ if .IsTranslated }}{{ range .AllTranslations }}
     <xhtml:link
                 rel="alternate"
-                hreflang="{{ .Language.LanguageCode }}"
+                hreflang="{{ .Language.Locale }}"
                 href="{{ .Permalink }}"
-                />{{ end }}
-    <xhtml:link
-                rel="alternate"
-                hreflang="{{ .Language.LanguageCode }}"
-                href="{{ .Permalink }}"
-                />{{ end }}
+                />{{ end }}{{ end }}
   </url>
     {{- end -}}
   {{ end }}

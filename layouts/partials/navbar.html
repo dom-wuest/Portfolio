@@ -1,6 +1,5 @@
 {{ $title := .Site.Title }}
 {{ $logo := resources.GetMatch "logo.svg" }}
-{{ $tr := .Site.LanguagePrefix }}
 
 <section class="mx-auto flex max-w-screen-xl items-center justify-between p-4">
   <button id="hamburger-button" class="relative h-8 w-8 cursor-pointer text-3xl md:hidden"
@@ -9,7 +8,7 @@
       class="absolute top-4 -mt-0.5 h-[3px] w-8 rounded bg-slate-700 transition-all duration-500 before:absolute before:h-[3px] before:w-8 before:-translate-x-4 before:-translate-y-2.5 before:rounded before:bg-slate-700 before:transition-all before:duration-500 before:content-[''] after:absolute after:h-[3px] after:w-8 after:-translate-x-4 after:translate-y-2.5 after:rounded after:bg-slate-700 after:transition-all after:duration-500 after:content-[''] dark:bg-slate-400 before:dark:bg-slate-400 after:dark:bg-slate-400">
     </div>
   </button>
-  <a href="{{ .Site.BaseURL }}{{ $tr }}/" class="flex items-center space-x-3">
+  <a href="{{ .Site.Home.Permalink }}" class="flex items-center space-x-3">
     {{ with $logo }}
     <span class="logo_svg">
       {{ $logo.Content | safeHTML }}

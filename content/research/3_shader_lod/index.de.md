@@ -7,10 +7,10 @@ cardimage: images/card.jpg
 featureimage: images/card.jpg
 # Verborgen, bis es etwas zu zeigen gibt: die Karte wird gelistet, aber keine Seite
 # gebaut, und der Beitrag fehlt in der Sitemap. Danach entweder
-#   - den Beitrag unten schreiben und _build entfernen (Karte zeigt "Beitrag lesen"), oder
-#   - externalURL: https://... für eine eigene Projektseite setzen und _build behalten,
+#   - den Beitrag unten schreiben und build entfernen (Karte zeigt "Beitrag lesen"), oder
+#   - externalURL: https://... für eine eigene Projektseite setzen und build behalten,
 #     wie research/4_renderopt (Karte zeigt "Projektseite").
-_build: # "build" in Hugo >= 0.123; CI pins 0.122
+build:
   render: never
   list: always
 # Die Karte zeigt "Beitrag lesen", sobald dieser Beitrag einen Text hat.

@@ -7,7 +7,7 @@ cardimage: images/card.jpg
 cardvideo: images/renderopt.mp4
 # Kein eigener Beitrag: die Karte verlinkt auf die Projektseite.
 externalURL: https://renderopt.github.io
-_build: # "build" in Hugo >= 0.123; CI pins 0.122
+build:
   render: never
   list: always
 authors:

@@ -22,9 +22,9 @@ languages:
   de:
     contentDir: content
     disabled: false
-    languageCode: de-DE
-    languageDirection: ltr
-    languageName: Deutsch
+    locale: de-DE
+    direction: ltr
+    label: Deutsch
     params:
       bio: Biografie
       cv: Lebenslauf
@@ -42,9 +42,9 @@ languages:
   en:
     contentDir: content/en
     disabled: false
-    languageCode: en-US
-    languageDirection: ltr
-    languageName: English
+    locale: en-US
+    direction: ltr
+    label: English
     params:
       bio: Biography
       cv: Curriculum Vitae

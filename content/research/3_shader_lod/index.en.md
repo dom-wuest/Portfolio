@@ -7,10 +7,10 @@ cardimage: images/card.jpg
 featureimage: images/card.jpg
 # Hidden until there is something to show: the card is listed, but no page is
 # built and the post stays out of the sitemap. Then either
-#   - write the post below and remove _build (card shows "Read post"), or
-#   - set externalURL: https://... for a standalone project page and keep _build,
+#   - write the post below and remove build (card shows "Read post"), or
+#   - set externalURL: https://... for a standalone project page and keep build,
 #     like research/4_renderopt (card shows "Project page").
-_build: # "build" in Hugo >= 0.123; CI pins 0.122
+build:
   render: never
   list: always
 # The card shows a "Read post" button once this post has a body.

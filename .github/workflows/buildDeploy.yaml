@@ -42,7 +42,7 @@ jobs:
     steps:
     # Checkout the main branch so the action has access to the files
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           submodules: true
           fetch-depth: 0
@@ -50,17 +50,17 @@ jobs:
 
       # Setup Go. Remember to keep the version up to date with your local build environment
       - name: Setup Go
-        uses: actions/setup-go@v5
+        uses: actions/setup-go@v7
         with:
           # renovate: datasource=github-tags depName=golang/go
-          go-version: '1.21.6'
+          go-version: '1.27.5'
 
       # Setup Hugo. Remember to keep the version up to date with your local build environment
       - name: Setup Hugo
-        uses: peaceiris/actions-hugo@v2
+        uses: peaceiris/actions-hugo@v3
         with:
           # renovate: datasource=github-releases depName=gohugoio/hugo
-          hugo-version: '0.122.0'
+          hugo-version: '0.172.2'
           extended: true
       
       # Build your site and dump the files in ./public
@@ -69,7 +69,7 @@ jobs:
 
       # Upload the files outputtet files so the next job can get to them
       - name: Upload artifact
-        uses: actions/upload-pages-artifact@v3
+        uses: actions/upload-pages-artifact@v5
         with:
           path: ./public
 
@@ -83,4 +83,4 @@ jobs:
     steps:
       - name: Deploy to GitHub Pages
         id: deployment
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5

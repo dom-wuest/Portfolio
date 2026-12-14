@@ -6,7 +6,7 @@
   section headings) is pre-formatted in the data, so this template does no
   date arithmetic and no string composition.
 */}}
-{{ $cv := index .Site.Data.cv .Site.Language.Lang }}
+{{ $cv := index hugo.Data.cv .Site.Language.Lang }}
 {{ if $cv }}
 
   {{/* Privacy invariant: only the resolved "public" profile may ever be
