@@ -10,6 +10,10 @@ title: Dominik Wüst
 ############################
 
 enableEmoji: true
+# robots.txt from layouts/robots.txt (points crawlers to the sitemap)
+enableRobotsTXT: true
+# lastmod (sitemap) from each file's last git commit; CI checks out with fetch-depth: 0
+enableGitInfo: true
 disableKinds: ['taxonomy', 'term']
 
 defaultContentLanguage: en
