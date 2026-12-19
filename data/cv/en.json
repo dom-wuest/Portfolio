@@ -291,7 +291,8 @@
         "Python",
         "Slang"
       ],
-      "url_note": "Code will be published after grading"
+      "url": "https://dom-wuest.de/research/3_shader_lod/",
+      "url_label": "dom-wuest.de/research/3_shader_lod"
     },
     {
       "authors": [],
@@ -312,8 +313,8 @@
         "Vulkan",
         "CFD"
       ],
-      "url": "https://github.com/dom-wuest/FluidSim2D",
-      "url_label": "github.com/dom-wuest/FluidSim2D"
+      "url": "https://dom-wuest.de/development/1_fluidsim/",
+      "url_label": "dom-wuest.de/development/1_fluidsim"
     },
     {
       "authors": [],
@@ -334,8 +335,8 @@
         "Machine Learning",
         "CUDA"
       ],
-      "url": "https://github.com/dom-wuest/NeuralPathGuiding",
-      "url_label": "github.com/dom-wuest/NeuralPathGuiding"
+      "url": "https://dom-wuest.de/research/2_npg/",
+      "url_label": "dom-wuest.de/research/2_npg"
     },
     {
       "authors": [],
@@ -356,8 +357,8 @@
         "Qt",
         "OpenCV"
       ],
-      "url": "https://github.com/iVS3D/iVS3D",
-      "url_label": "github.com/iVS3D/iVS3D"
+      "url": "https://dom-wuest.de/development/3_ivs3d/",
+      "url_label": "dom-wuest.de/development/3_ivs3d"
     }
   ],
   "sections": [
