@@ -2,19 +2,39 @@
   I.e. `./content/blog/blogpost/images/img.png`.
   Function call: "{{< figSingle src="folderName/imageName">}}"
   Optionally pass a general figure caption as "caption".
+  Optionally pass "srcDark", a variant of the image shown in dark mode.
+  Optionally pass an image description as "alt".
 */}}
 
 {{/* load variables */}}
 {{ $page := .Page }}
 {{ $path := .Get "src" }}
 {{ $figCaption := .Get "caption" | default "" }}
+{{ $alt := .Get "alt" | default "image" }}
+{{ $process := images.Process "resize 768x Lanczos q100 webp" }}
 
 {{ $images := $page.Resources.Match $path }}
 
+{{ $dark := false }}
+{{ with .Get "srcDark" }}
+  {{ with $page.Resources.GetMatch . }}
+    {{ $dark = .Filter $process }}
+  {{ else }}
+    {{ errorf "figSingle shortcode: srcDark %q not found (%s)" . $page.File.Path }}
+  {{ end }}
+{{ end }}
+
 <div class="flex flex-col">
   {{ range $image := $images }}
-    {{ $image = $image.Filter (images.Process "resize 768x Lanczos q100 webp") }}
-    <img src="{{ $image.RelPermalink }}" alt="image" loading="lazy" />
+    {{ $image = $image.Filter $process }}
+    {{ if $dark }}
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="{{ $dark.RelPermalink }}" />
+      <img src="{{ $image.RelPermalink }}" alt="{{ $alt }}" loading="lazy" />
+    </picture>
+    {{ else }}
+    <img src="{{ $image.RelPermalink }}" alt="{{ $alt }}" loading="lazy" />
+    {{ end }}
   {{ end }}
 
   {{ with $figCaption }}

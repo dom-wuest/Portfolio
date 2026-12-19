@@ -2,7 +2,7 @@
 title: Efficient Validation for LLM-Generated Rendering Optimizations
 subtitle: "Forschungsprojekt am KIT"
 summary: "Eine LLM-gesteuerte evolutionäre Suche beschleunigt Shader und Render-Passes um bis zu 2,19×; ein Bayes'scher sequenzieller Test sichert sie mit 47–85 % weniger Validierungs-Renderings visuell ab."
-date: 2026-06-01
+date: 2026-08-15
 cardimage: images/card.jpg
 cardvideo: images/renderopt.mp4
 # Kein eigener Beitrag: die Karte verlinkt auf die Projektseite.
